@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Unique Tutorials</title>
+<title>Ivtria Academy</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
@@ -729,7 +729,7 @@ body.ut-offline .btnp{outline:0}
 <body>
 <div id="fb-loading">
   <div class="fb-logo">📚</div>
-  <div class="fb-title">Unique Tutorials</div>
+  <div class="fb-title">Ivtria Academy</div>
   <div class="fb-spinner"></div>
   <div class="fb-sub" id="fb-status">Connecting to database...</div>
 </div>
@@ -745,7 +745,7 @@ body.ut-offline .btnp{outline:0}
     <div class="lp-brand">
       <div class="lp-logo"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
       <div class="lp-tagline">Management Portal</div>
-      <div class="lp-title">Unique<br><span>Tutorials</span></div>
+      <div class="lp-title">Ivtria<br><span>Academy</span></div>
       <div class="lp-desc">A smart, modern platform for managing students, attendance, results and fees — all in one place.</div>
     </div>
     <div class="lp-features">
@@ -816,7 +816,7 @@ body.ut-offline .btnp{outline:0}
   <div class="t-mobile-bar">
     <div style="display:flex;align-items:center;gap:9px">
       <div class="sb-icon" style="width:30px;height:30px;border-radius:7px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="width:15px;height:15px"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-      <div style="font-size:13px;font-weight:800;color:#fff">Unique Tutorials</div>
+      <div style="font-size:13px;font-weight:800;color:#fff">Ivtria Academy</div>
     </div>
     <button class="s-lout" onclick="openChangeCode()" style="font-size:11px;padding:5px 10px;margin-right:6px">Change code</button><button class="s-lout" onclick="doLogout()" style="font-size:11px;padding:5px 10px">Logout</button>
   </div>
@@ -824,7 +824,7 @@ body.ut-offline .btnp{outline:0}
     <div class="sb-head">
       <div class="sb-logo">
         <div class="sb-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-        <div><div class="sb-name">Unique Tutorials</div><div class="sb-tag">Teacher Portal</div></div>
+        <div><div class="sb-name">Ivtria Academy</div><div class="sb-tag">Teacher Portal</div></div>
       </div>
     </div>
     <nav class="nav">
@@ -1037,7 +1037,7 @@ body.ut-offline .btnp{outline:0}
   <div class="s-topbar">
     <div class="s-topbar-left">
       <div class="s-topbar-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-      <div><div class="s-topbar-name">Unique Tutorials</div><div class="s-topbar-tag">Student Portal</div></div>
+      <div><div class="s-topbar-name">Ivtria Academy</div><div class="s-topbar-tag">Student Portal</div></div>
       <div style="width:1px;height:28px;background:rgba(255,255,255,.12);margin:0 8px"></div>
       <div class="s-uav" id="sav" style="width:30px;height:30px;font-size:11px"></div>
       <div class="s-uname" id="sn" style="font-size:12px;color:#fff;font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
@@ -2320,7 +2320,7 @@ function genCode(len){var al='ABCDEFGHJKMNPQRSTUVWXYZ23456789',a=new Uint8Array(
 function authMsg(e){
   var c=(e&&e.code)||'';
   if(c==='ut/no-profile')return 'This account has no access to the portal. Ask the owner to set it up.';
-  if(c==='ut/suspended')return 'This account is suspended. Please contact Unique Tutorials to have it reactivated.';
+  if(c==='ut/suspended')return 'This account is suspended. Please contact Ivtria Academy to have it reactivated.';
   if(c==='ut/wrong-tab')return e.role==='student'?'This is a student account. Use the Student tab.':'This is a teacher account. Use the Teacher tab.';
   if(c==='auth/too-many-requests')return 'Too many attempts. Please wait a few minutes and try again.';
   if(c==='auth/network-request-failed')return 'No internet connection.';
@@ -2578,14 +2578,14 @@ function doPayment(){
   var rec=fees.find(function(f){return f.stuId===id&&f.month===month;});
   if(rec)showRct(rec.id);
   logAudit('fee.payment','Payment recorded for '+s.name+' ('+month+', '+mode+', Rs.'+((rec&&(rec.customFee||rec.amount))||baseAmt)+')',s.id);
-  if(rec)notifyStudents([s],'Payment received - Unique Tutorials','Dear '+s.name+', we received your fee of Rs.'+(rec.customFee||rec.amount)+' for '+month+' on '+fmtD(tod)+'. Receipt no. UT-'+('000'+rec.id).slice(-4)+'. Thank you!',true);
+  if(rec)notifyStudents([s],'Payment received - Ivtria Academy','Dear '+s.name+', we received your fee of Rs.'+(rec.customFee||rec.amount)+' for '+month+' on '+fmtD(tod)+'. Receipt no. UT-'+('000'+rec.id).slice(-4)+'. Thank you!',true);
   rFeeM();rFees();toast('Payment recorded!');
 }
 function showRct(fid){
   var f=fees.find(function(x){return x.id===fid;}),s=f?students.find(function(x){return x.id===f.stuId;}):null;if(!f||!s)return;
   var rno='UT-'+('000'+fid).slice(-4);
   var html='<div class="rct"><div class="rhd" style="background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:10px;padding:18px;margin:-2px -2px 14px;border:none">';
-  html+='<div style="font-size:20px;font-weight:800;color:#fff">Unique Tutorials</div>';
+  html+='<div style="font-size:20px;font-weight:800;color:#fff">Ivtria Academy</div>';
   html+='<div style="font-size:11px;color:rgba(255,255,255,.5);font-style:italic;margin-top:3px">Ayush Sir\'s - Nurturing the future</div>';
   html+='<div style="font-size:11px;color:rgba(255,255,255,.35);margin-top:8px">Receipt: '+rno+' &bull; '+fmtD(f.date)+'</div></div>';
   html+='<div class="rr"><span style="color:#64748b">Student</span><span style="font-weight:800">'+s.name+'</span></div>';
@@ -2596,7 +2596,7 @@ function showRct(fid){
   html+='<div class="rr"><span style="color:#64748b">Standard Fee</span><span>Rs.'+getFee(s.cls)+'</span></div>';
   if(f.customFee){html+='<div class="rr"><span style="color:#f97316">Custom Fee</span><span style="color:#f97316">Rs.'+f.customFee+'</span></div>';if(f.feeNote)html+='<div class="rr"><span style="color:#64748b">Reason</span><span style="font-size:11px">'+f.feeNote+'</span></div>';}
   html+='<div class="rtot"><span>Total Amount Paid</span><span style="color:var(--or)">Rs.'+(f.customFee||f.amount)+'</span></div>';
-  html+='<div style="text-align:center;margin-top:16px;font-size:11px;color:#94a3b8">Thank you - Unique Tutorials, Pune</div></div>';
+  html+='<div style="text-align:center;margin-top:16px;font-size:11px;color:#94a3b8">Thank you - Ivtria Academy, Pune</div></div>';
   document.getElementById('rcc').innerHTML=html;openM('rcm');
 }
 
@@ -2963,7 +2963,7 @@ function stuDownloadRct(fid){
   '.total{display:flex;justify-content:space-between;font-size:16px;font-weight:800;padding:12px 0 0;border-top:2px dashed #e2e8f0;margin-top:8px;color:#1a1a2e}'+
   '.total span:last-child{color:#f97316}.footer{text-align:center;margin-top:20px;font-size:11px;color:#aaa}'+
   '@media print{body{margin:10px}}</style></head><body>'+
-  '<div class="head"><div class="brand">Unique Tutorials</div><div class="sub">Nurturing the future &bull; Pune</div><div class="rno">Receipt No: <b>'+rno+'</b> &bull; Date: '+fmtD(f.date)+'</div></div>'+
+  '<div class="head"><div class="brand">Ivtria Academy</div><div class="sub">Nurturing the future &bull; Pune</div><div class="rno">Receipt No: <b>'+rno+'</b> &bull; Date: '+fmtD(f.date)+'</div></div>'+
   '<div class="row"><span>Student Name</span><b>'+s.name+'</b></div>'+
   '<div class="row"><span>Class</span><span>'+s.cls+'</span></div>'+
   '<div class="row"><span>Roll No.</span><span>'+s.id+'</span></div>'+
@@ -2974,7 +2974,7 @@ function stuDownloadRct(fid){
   (f.customFee?'<div class="row"><span style="color:#c2410c">Custom Fee Applied</span><span style="color:#c2410c">Rs.'+f.customFee+'</span></div>'+(f.feeNote?'<div class="row"><span>Reason</span><span>'+f.feeNote+'</span></div>':''):'')  +
   '<div class="row"><span>All Subjects Covered</span><span>English, Maths, Science, Hindi, History, Marathi</span></div>'+
   '<div class="total"><span>Total Amount Paid</span><span>Rs.'+effAmt+'</span></div>'+
-  '<div class="footer">Thank you for your payment<br>Unique Tutorials &bull; Ayush Sir</div>'+
+  '<div class="footer">Thank you for your payment<br>Ivtria Academy &bull; Ayush Sir</div>'+
   '</body></html>';
   var w=window.open('','_blank','width=480,height=700');
   if(w){w.document.write(rctHtml);w.document.close();setTimeout(function(){w.print();},400);}
@@ -3172,7 +3172,7 @@ function suspendStu(id){
   s.suspended=true;s.suspendedAt=Date.now();s.suspendReason=why;
   db.collection(DB+'_students').doc(String(id)).set(s).then(function(){return setStudentLoginState(id,true,why);}).then(function(){
     logAudit('student.suspend','Suspended '+s.name+': '+why,id);rStu();toast(s.name+' suspended');
-    notifyStudents([s],'Account suspended - Unique Tutorials','Dear '+s.name+', your Unique Tutorials portal access has been suspended. Reason: '+why+'. Please contact the institute.',true);
+    notifyStudents([s],'Account suspended - Ivtria Academy','Dear '+s.name+', your Ivtria Academy portal access has been suspended. Reason: '+why+'. Please contact the institute.',true);
   }).catch(function(e){s.suspended=false;alert('Could not suspend: '+(e.code||e.message));rStu();});
 }
 function reactivateStu(id){
@@ -3182,7 +3182,7 @@ function reactivateStu(id){
   s.suspended=false;delete s.suspendedAt;delete s.suspendReason;s.reactivatedAt=Date.now();
   db.collection(DB+'_students').doc(String(id)).set(s).then(function(){return setStudentLoginState(id,false,'');}).then(function(){
     logAudit('student.reactivate','Reactivated '+s.name,id);rStu();toast(s.name+' reactivated');
-    notifyStudents([s],'Account reactivated - Unique Tutorials','Dear '+s.name+', your Unique Tutorials portal access has been restored. You can sign in again.',true);
+    notifyStudents([s],'Account reactivated - Ivtria Academy','Dear '+s.name+', your Ivtria Academy portal access has been restored. You can sign in again.',true);
   }).catch(function(e){s.suspended=true;s.suspendedAt=prev.a;s.suspendReason=prev.r;alert('Could not reactivate: '+(e.code||e.message));rStu();});
 }
 
@@ -3190,7 +3190,7 @@ function reactivateStu(id){
 var BK_CHUNK=700000,BK_KEEP=7;
 async function collectBackup(){
   var r=await Promise.all([db.collection(DB+'_students').get(),db.collection(DB+'_fees').get(),db.collection(DB+'_marks').get(),db.collection(DB+'_att').get(),db.collection(DB+'_meta').doc('counters').get(),db.collection(DB+'_meta').doc('timetable').get(),db.collection(DB+'_notices').get()]);
-  return {app:'unique-tutorials',version:1,createdAt:Date.now(),by:_who(),
+  return {app:'ivtria-academy',version:1,createdAt:Date.now(),by:_who(),
     students:r[0].docs.map(function(d){return d.data();}),fees:r[1].docs.map(function(d){return d.data();}),marks:r[2].docs.map(function(d){return d.data();}),
     att:r[3].docs.map(function(d){return {id:d.id,records:d.data().records||[]};}),
     counters:r[4].exists?r[4].data():null,timetable:r[5].exists?r[5].data():null,notices:r[6].docs.map(function(d){return d.data();})};
@@ -3226,7 +3226,7 @@ async function backupNow(){
   catch(e){alert('Backup failed: '+(e.code||e.message));}
 }
 async function downloadBackup(){
-  try{var d=await collectBackup(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='unique-tutorials-backup-'+todayStr()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);logAudit('backup.download','Backup file downloaded');}
+  try{var d=await collectBackup(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='ivtria-academy-backup-'+todayStr()+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);logAudit('backup.download','Backup file downloaded');}
   catch(e){alert('Could not create backup: '+(e.code||e.message));}
 }
 async function rBackups(){
@@ -3248,7 +3248,7 @@ function restoreFromFile(inp){
   var r=new FileReader();r.onload=function(){try{applyRestore(JSON.parse(r.result),f.name);}catch(e){alert('That file is not a valid backup.');}};r.readAsText(f);
 }
 async function applyRestore(d,label){
-  if(!d||d.app!=='unique-tutorials'||!Array.isArray(d.students)||!Array.isArray(d.fees)||!Array.isArray(d.marks)||!Array.isArray(d.att)){alert('This is not a valid Unique Tutorials backup.');return;}
+  if(!d||(d.app!=='ivtria-academy'&&d.app!=='unique-tutorials')||!Array.isArray(d.students)||!Array.isArray(d.fees)||!Array.isArray(d.marks)||!Array.isArray(d.att)){alert('This is not a valid Ivtria Academy backup.');return;}
   var typed=prompt('RESTORE from '+label+'?\n\nBackup taken '+fmtTs(d.createdAt)+' with '+d.students.length+' students, '+d.fees.length+' fees, '+d.marks.length+' results.\nCurrent students, fees, marks, attendance and timetable will be REPLACED. A safety backup of the current data is saved first.\n\nType RESTORE to continue:');
   if(typed!=='RESTORE'){if(typed!==null)alert('Restore cancelled.');return;}
   try{
@@ -3314,7 +3314,7 @@ async function notifyStudents(list,subject,message,auto){
 function testNotify(){
   if(!_notifyCfg.url){alert('Save a webhook URL first.');return;}
   var me={name:_who(),email:currentTeacher&&currentTeacher.email,phone:''};
-  _notifyCfg.email=true;notifyStudents([me],'Test - Unique Tutorials','This is a test notification from Unique Tutorials.',false);
+  _notifyCfg.email=true;notifyStudents([me],'Test - Ivtria Academy','This is a test notification from Ivtria Academy.',false);
 }
 function remindDues(){
   var pend={};fees.forEach(function(f){if(f.status==='Due'||f.status==='Overdue'){(pend[f.stuId]=pend[f.stuId]||[]).push(f);}});
@@ -3323,12 +3323,12 @@ function remindDues(){
   if(!confirm('Send a fee reminder to '+list.length+' student(s) with pending fees?'))return;
   if(!_notifyCfg.url){
     var h='<p style="color:#64748b;margin-bottom:10px">Open each reminder:</p>';
-    list.forEach(function(s){var tot=pend[s.id].reduce(function(a,f){return a+(f.customFee||f.amount);},0),msg='Dear '+s.name+', fee of Rs.'+tot+' is pending at Unique Tutorials ('+pend[s.id].map(function(f){return f.month;}).join(', ')+'). Please pay at the earliest. Thank you.',m=encodeURIComponent(msg);
-      h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9"><span><b>'+escH(s.name)+'</b> · Rs.'+tot+'</span><span>'+(s.email?'<a class="btn btnsm" href="mailto:'+encodeURIComponent(s.email)+'?subject='+encodeURIComponent('Fee reminder - Unique Tutorials')+'&body='+m+'">Email</a> ':'')+(s.phone?'<a class="btn btnsm" href="sms:'+s.phone+'?&body='+m+'">SMS</a>':'')+'</span></div>';});
+    list.forEach(function(s){var tot=pend[s.id].reduce(function(a,f){return a+(f.customFee||f.amount);},0),msg='Dear '+s.name+', fee of Rs.'+tot+' is pending at Ivtria Academy ('+pend[s.id].map(function(f){return f.month;}).join(', ')+'). Please pay at the earliest. Thank you.',m=encodeURIComponent(msg);
+      h+='<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #f1f5f9"><span><b>'+escH(s.name)+'</b> · Rs.'+tot+'</span><span>'+(s.email?'<a class="btn btnsm" href="mailto:'+encodeURIComponent(s.email)+'?subject='+encodeURIComponent('Fee reminder - Ivtria Academy')+'&body='+m+'">Email</a> ':'')+(s.phone?'<a class="btn btnsm" href="sms:'+s.phone+'?&body='+m+'">SMS</a>':'')+'</span></div>';});
     document.getElementById('rmm-t').textContent='Fee reminders';document.getElementById('rmm-b').innerHTML=h;document.getElementById('rmm').classList.add('open');return;
   }
   (async function(){for(var i=0;i<list.length;i++){var s=list[i],tot=pend[s.id].reduce(function(a,f){return a+(f.customFee||f.amount);},0);
-    await notifyStudents([s],'Fee reminder - Unique Tutorials','Dear '+s.name+', fee of Rs.'+tot+' is pending at Unique Tutorials ('+pend[s.id].map(function(f){return f.month;}).join(', ')+'). Please pay at the earliest. Thank you.',false);}
+    await notifyStudents([s],'Fee reminder - Ivtria Academy','Dear '+s.name+', fee of Rs.'+tot+' is pending at Ivtria Academy ('+pend[s.id].map(function(f){return f.month;}).join(', ')+'). Please pay at the earliest. Thank you.',false);}
     logAudit('notify.reminders','Fee reminders sent to '+list.length+' student(s)');})();
 }
 </script>
@@ -3502,7 +3502,7 @@ var TITLES={};
 function afterGo(id){
   var pg=document.getElementById(id);if(!pg)return;
   var h=$('.ptit',pg);var name=h?txt(h):id;
-  document.title=name+' · Unique Tutorials';
+  document.title=name+' · Ivtria Academy';
   var mt=$('#ut-mob-title');if(mt)mt.textContent=name;
   if(h){h.tabIndex=-1;h.setAttribute('role','heading');h.setAttribute('aria-level','1');}
   var prim=/^(dash|stu|att|fee)$/.test(id);var more=$('.t-more');if(more){more.classList.toggle('on',!prim);if(!prim)more.setAttribute('aria-current','page');else more.removeAttribute('aria-current');}
@@ -3510,8 +3510,8 @@ function afterGo(id){
   enhance();
 }
 if(typeof window.go==='function'){var _go=window.go;window.go=function(id,el){_go.apply(this,arguments);afterGo(id);};}
-if(typeof window.sTab==='function'){var _st=window.sTab;window.sTab=function(id){_st.apply(this,arguments);var h=$('#s-'+id);if(h){h.setAttribute('role','region');h.setAttribute('aria-label',id.charAt(0).toUpperCase()+id.slice(1));}document.title=id.charAt(0).toUpperCase()+id.slice(1)+' · Unique Tutorials';enhance();};}
-if(typeof window.sMobTab==='function'){var _sm=window.sMobTab;window.sMobTab=function(id){_sm.apply(this,arguments);document.title=id.charAt(0).toUpperCase()+id.slice(1)+' · Unique Tutorials';enhance();};}
+if(typeof window.sTab==='function'){var _st=window.sTab;window.sTab=function(id){_st.apply(this,arguments);var h=$('#s-'+id);if(h){h.setAttribute('role','region');h.setAttribute('aria-label',id.charAt(0).toUpperCase()+id.slice(1));}document.title=id.charAt(0).toUpperCase()+id.slice(1)+' · Ivtria Academy';enhance();};}
+if(typeof window.sMobTab==='function'){var _sm=window.sMobTab;window.sMobTab=function(id){_sm.apply(this,arguments);document.title=id.charAt(0).toUpperCase()+id.slice(1)+' · Ivtria Academy';enhance();};}
 
 /* ── mobile teacher navigation: 4 primary tabs + "More" sheet ──────────── */
 var PRI=/go\('(dash|stu|att|fee)'/;
