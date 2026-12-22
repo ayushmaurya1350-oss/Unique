@@ -2714,6 +2714,7 @@ function initStudent(){
     '<div class="s-hero-stat"><div class="s-hero-stat-val">'+(avg!==null?avg+'/100':'-')+'</div><div class="s-hero-stat-lbl">Avg Score</div></div>'+
     '<div class="s-hero-stat"><div class="s-hero-stat-val">Rs.'+getFee(s.cls)+'</div><div class="s-hero-stat-lbl">Monthly Fee</div></div>';
   buildStudentHome(s);buildStudentAtt(s);buildStudentResults(s);buildStudentFees(s);buildStudentTimetable(s);buildStudentReview(s);
+  showTodayStatus(s);
 }
 
 function sTab(id,el){
@@ -2877,10 +2878,10 @@ function buildStudentHome(s){
   html+='<div class="s-card"><div class="s-ctit"><div class="s-ctit-icon" style="background:#fee2e2"><svg viewBox="0 0 24 24" style="stroke:#b91c1c;width:14px;height:14px;fill:none;stroke-width:2.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>Notices</div>';
   if(!nl.length){html+='<div style="text-align:center;padding:22px 10px;color:#94a3b8;font-size:13px">No notices right now</div>';}
   else{nl.slice(0,15).forEach(function(n){
-    html+='<div style="background:'+(n.important?'#fdf2f8':'#f8fafc')+';border:1px solid '+(n.important?'#fbcfe8':'#f1f5f9')+';border-radius:12px;padding:12px 14px;margin-bottom:9px">'+
-      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:13px;font-weight:800;color:#0f172a">'+escH(n.title)+'</span>'+(n.important?'<span class="st stp">Important</span>':'')+'<span style="margin-left:auto;font-size:10px;color:#94a3b8;font-weight:700">'+fmtD(n.date)+'</span></div>'+
-      '<div style="font-size:12px;color:#475569;margin-top:6px;line-height:1.55;white-space:pre-wrap;word-break:break-word">'+escH(n.msg)+'</div>'+
-      '<div style="font-size:10px;color:#94a3b8;margin-top:6px">Posted by '+escH(n.by||'Teacher')+'</div></div>';
+    html+='<button type="button" class="ntc-card'+(n.important?' imp':'')+'" data-nid="'+escH(n.id)+'" aria-haspopup="dialog">'+
+      '<span class="ntc-head"><span class="ntc-title">'+escH(n.title)+'</span>'+(n.important?'<span class="st stp">Important</span>':'')+'<span class="ntc-date">'+fmtD(n.date)+'</span></span>'+
+      '<span class="ntc-msg">'+escH(n.msg)+'</span>'+
+      '<span class="ntc-more">Tap to read</span></button>';
   });}
   html+='</div>';
   // Quick stats row
@@ -3635,6 +3636,60 @@ new MutationObserver(function(muts){
 /* re-run landmarks when the portal views are shown */
 ['#TAP','#SAP'].forEach(function(s){var e=$(s);if(e)new MutationObserver(function(){landmarks();buildMobileNav();enhance();}).observe(e,{attributes:true,attributeFilter:['style']});});
 })();
+</script>
+<style>
+.ntc-card{display:block;width:100%;text-align:left;font:inherit;cursor:pointer;background:#f5f7ff;border:1px solid #dfe4ff;border-left:5px solid #536DFE;border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:transform .15s,box-shadow .15s}
+.ntc-card.imp{background:#fff1f7;border-color:#fbcfe8;border-left-color:#db2777}
+.ntc-card:hover,.ntc-card:focus-visible{transform:scale(1.015);box-shadow:0 8px 22px rgba(41,43,66,.14)}
+.ntc-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ntc-title{font-size:15px;font-weight:800;color:#292B42}
+.ntc-date{margin-left:auto;font-size:11px;font-weight:700;color:#64748b}
+.ntc-msg{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;color:#475569;line-height:1.55;margin-top:6px;word-break:break-word}
+.ntc-more{display:block;font-size:12px;font-weight:800;color:#3F57E8;margin-top:8px}
+#ntc-view{position:fixed;inset:0;z-index:9000;background:rgba(30,27,60,.65);display:flex;align-items:center;justify-content:center;padding:16px}
+.ntc-box{width:100%;max-width:560px;max-height:85vh;overflow:auto;background:#fff;color:#292B42;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:ntcGrow .22s ease-out}
+.ntc-top{background:linear-gradient(135deg,#FFE6B8,#B9E9DC);padding:24px}
+.ntc-box.imp .ntc-top{background:linear-gradient(135deg,#FF7139,#db2777);color:#fff}
+.ntc-top h2{font-size:24px;line-height:1.25;margin:0 0 6px;word-break:break-word}
+.ntc-body{padding:22px 24px;font-size:17px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.ntc-by{padding:0 24px 16px;font-size:12px;color:#64748b}
+.ntc-close{display:block;width:calc(100% - 48px);margin:0 24px 22px;padding:13px;border:0;border-radius:12px;background:#292B42;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+#att-pop{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;z-index:8000;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.25);animation:attDrop .3s ease-out}
+#att-pop .ic{font-size:22px;font-weight:800}
+#att-pop .tx{flex:1;min-width:0}
+#att-pop b{display:block;font-size:15px}
+#att-pop small{display:block;font-size:12px;line-height:1.4}
+#att-pop button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer}
+@keyframes ntcGrow{from{transform:scale(.75);opacity:0}}
+@keyframes attDrop{from{margin-top:-90px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.ntc-box,#att-pop{animation:none}.ntc-card{transition:none}}
+</style>
+<script>
+function showTodayStatus(s){
+  var old=document.getElementById('att-pop');if(old)old.remove();
+  var today=todayStr(),recs=attOf(s.id).filter(function(a){return a.date===today;});
+  function subs(st){return recs.filter(function(a){return a.status===st;}).map(function(a){return a.subject;});}
+  var ab=subs('Absent'),lt=subs('Late'),pr=subs('Present'),v;
+  if(!recs.length)v=['#475569','–','Attendance not marked yet','Check again later today'];
+  else if(ab.length&&!pr.length&&!lt.length)v=['#b91c1c','✕','You are absent today',ab.join(', ')];
+  else if(ab.length)v=['#b45309','!','Absent in some classes today','Absent: '+ab.join(', ')+'. Attended: '+pr.concat(lt).join(', ')];
+  else if(lt.length)v=['#b45309','!','You are present today (late)','Late: '+lt.join(', ')];
+  else v=['#15803d','✓','You are present today',pr.join(', ')];
+  var d=document.createElement('div');d.id='att-pop';d.setAttribute('role','status');d.style.background=v[0];
+  d.innerHTML='<span class="ic">'+v[1]+'</span><span class="tx"><b>'+v[2]+'</b><small>'+escH(v[3])+'</small></span><button type="button" aria-label="Close">×</button>';
+  d.querySelector('button').onclick=function(){d.remove();};
+  document.body.appendChild(d);setTimeout(function(){d.remove();},8000);
+}
+function openNotice(id,from){
+  var n=notices.filter(function(x){return String(x.id)===id;})[0];if(!n)return;
+  var m=document.createElement('div');m.id='ntc-view';
+  m.innerHTML='<div class="ntc-box'+(n.important?' imp':'')+'" role="dialog" aria-modal="true" aria-labelledby="ntc-h"><div class="ntc-top"><h2 id="ntc-h">'+escH(n.title)+'</h2><div>'+(n.important?'Important, ':'')+fmtD(n.date)+'</div></div><div class="ntc-body">'+escH(n.msg)+'</div><div class="ntc-by">Posted by '+escH(n.by||'Teacher')+'</div><button type="button" class="ntc-close">Close</button></div>';
+  function close(){m.remove();document.removeEventListener('keydown',key);if(from.isConnected)from.focus();}
+  function key(e){if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();m.querySelector('button').focus();}}
+  m.onclick=function(e){if(e.target===m||e.target.className==='ntc-close')close();};
+  document.addEventListener('keydown',key);document.body.appendChild(m);m.querySelector('button').focus();
+}
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.ntc-card');if(c)openNotice(c.getAttribute('data-nid'),c);});
 </script>
 </body>
 </html>
