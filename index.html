@@ -831,6 +831,7 @@ body.ut-offline .btnp{outline:0}
       <div class="nsec">Overview</div>
       <div class="ni on" onclick="go('dash',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</div>
       <div class="ni" onclick="go('stu',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg>Students <span class="nbdg" id="sb-cnt">0</span></div>
+      <div class="ni" onclick="go('tnotes',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Notes</div>
       <div class="ni" onclick="go('ntc',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notices</div>
       <div class="ni" onclick="go('rev',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Student Reviews</div>
       <div class="nsec">Academics</div>
@@ -956,6 +957,10 @@ body.ut-offline .btnp{outline:0}
       <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in" style="max-width:160px"><div class="frl">Class</div><select id="rev-cls" onchange="rRev()"><option value="">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div></div></div>
       <div id="rev-list"></div>
     </div>
+    <div id="tnotes" class="pg">
+      <div class="tbar"><div><div class="ptit">Notes</div><div class="psub">Choose a class, then upload under its subject (up to 5 MB per file)</div></div></div>
+      <div id="tn-body"></div>
+    </div>
     <!-- NOTICES -->
     <div id="ntc" class="pg">
       <div class="tbar"><div><div class="ptit">Notices</div><div class="psub">Post announcements - students see them on their Home tab</div></div></div>
@@ -1050,6 +1055,7 @@ body.ut-offline .btnp{outline:0}
         <div class="s-nav-item" onclick="sTab('fees',this)">Fees</div>
         <div class="s-nav-item" onclick="sTab('timetable',this)">Timetable</div>
         <div class="s-nav-item" onclick="sTab('review',this)">Review</div>
+        <div class="s-nav-item" onclick="sTab('notes',this);loadStudentNotes()">Notes</div>
       </div>
       <button class="s-lout" onclick="openChangeCode()" style="margin-right:6px">Change code</button><button class="s-lout" onclick="doLogout()">Logout</button>
     </div>
@@ -1071,6 +1077,7 @@ body.ut-offline .btnp{outline:0}
   </div>
   <div class="s-body">
     <div id="s-home" class="s-section on"></div>
+    <div id="s-notes" class="s-section"></div>
     <div id="s-attendance" class="s-section"></div>
     <div id="s-results" class="s-section"></div>
     <div id="s-fees" class="s-section"></div>
@@ -1094,6 +1101,7 @@ body.ut-offline .btnp{outline:0}
     <div class="s-mob-tab" onclick="sMobTab('timetable',this)">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Schedule
     </div>
+    <div class="s-mob-tab" onclick="sMobTab('notes',this);loadStudentNotes()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Notes</div>
     <div class="s-mob-tab" onclick="sMobTab('review',this)">
       <svg viewBox="0 0 24 24" ><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Review
     </div>
@@ -1448,7 +1456,7 @@ function go(id,el){
   document.getElementById(id).classList.add('on');el.classList.add('on');
   if(id==='dash')rDash();if(id==='stu')rStu();if(id==='att')rAtt();
   if(id==='fee'){rFeeM();rFees();}if(id==='res')rRes();if(id==='rpt')rRptList();
-  if(id==='tt')rTT();if(id==='tch')rTeachers();if(id==='ntc')rNotices();if(id==='rev')rRev();
+  if(id==='tt')rTT();if(id==='tnotes')loadTeacherNotes();if(id==='tch')rTeachers();if(id==='ntc')rNotices();if(id==='rev')rRev();
   if(id==='aud')rAudit();if(id==='bin')rTrash();if(id==='bkp')rBackups();if(id==='ntf')rNotifySettings();
 }
 function goTo(id){
@@ -2723,7 +2731,7 @@ function sTab(id,el){
   document.querySelectorAll('.s-mob-tab').forEach(function(n){n.classList.remove('on');});
   document.getElementById('s-'+id).classList.add('on');
   if(el) el.classList.add('on');
-  var idx={home:0,attendance:1,results:2,fees:3,timetable:4,review:5}[id];
+  var idx={home:0,attendance:1,results:2,fees:3,timetable:4,review:5,notes:6}[id];
   var mTabs=document.querySelectorAll('.s-mob-tab');
   if(mTabs[idx]) mTabs[idx].classList.add('on');
 }
@@ -2734,7 +2742,7 @@ function sMobTab(id,el){
   el.classList.add('on');
   document.getElementById('s-'+id).classList.add('on');
   var topTabs=document.querySelectorAll('.s-nav-item');
-  var idx={home:0,attendance:1,results:2,fees:3,timetable:4,review:5}[id];
+  var idx={home:0,attendance:1,results:2,fees:3,timetable:4,review:5,notes:6}[id];
   if(topTabs[idx]) topTabs[idx].classList.add('on');
 }
 
@@ -3690,6 +3698,86 @@ function openNotice(id,from){
   document.addEventListener('keydown',key);document.body.appendChild(m);m.querySelector('button').focus();
 }
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.ntc-card');if(c)openNotice(c.getAttribute('data-nid'),c);});
+</script>
+<style>
+.nt-tabs{display:flex;gap:8px;margin-bottom:14px}
+.nt-tabs button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #c7cbe0;background:#fff;color:#1E1B4B;font:800 14px inherit;cursor:pointer}
+.nt-tabs button[aria-pressed=true]{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.nt-sub{background:#fff;color:#1E1B4B;border:1px solid #E6E8F2;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.nt-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nt-hd h3{font-size:16px;margin:0}
+.nt-row{display:flex;align-items:center;gap:8px;border-top:1px solid #eef0f6;padding-top:10px;margin-top:10px}
+.nt-row span{flex:1;min-width:0;font-size:13px;font-weight:700;word-break:break-word}
+.nt-row small{display:block;font-weight:500;color:#64748b}
+.nt-b{padding:8px 14px;border-radius:9px;border:0;background:#4F46E5;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.nt-b.del{background:#fee2e2;color:#b91c1c}
+.nt-empty{font-size:12px;color:#64748b;margin-top:8px}
+</style>
+<script>
+var NOTE_MAX=5*1024*1024,NOTE_PART=700000,_ntCls='Class 8',_ntList=[],_ntBusy=false;
+function ntCol(n){return db.collection(DB+'_'+n);}
+function loadTeacherNotes(){ntLoad(_ntCls,document.getElementById('tn-body'),true);}
+function loadStudentNotes(){if(currentStu)ntLoad(currentStu.cls,document.getElementById('s-notes'),false);}
+function ntLoad(cls,el,teacher){
+  el.setAttribute('data-cls',cls);el.innerHTML='<div class="nt-sub">Loading notes...</div>';
+  ntCol('notes').where('cls','==',cls).get().then(function(snap){
+    if(el.getAttribute('data-cls')!==cls)return;
+    _ntList=snap.docs.map(function(d){return d.data();}).sort(function(a,b){return b.ts-a.ts;});
+    var h=teacher?'<div class="nt-tabs">'+Object.keys(CLASS_FEE).map(function(c){return '<button type="button" data-nt="cls" data-v="'+c+'" aria-pressed="'+(c===cls)+'">'+c+'</button>';}).join('')+'</div>':'<div class="nt-sub"><h3>'+escH(cls)+' notes</h3></div>';
+    SUBJS.forEach(function(sub){
+      var l=_ntList.filter(function(n){return n.subject===sub;});
+      h+='<div class="nt-sub"><div class="nt-hd"><h3>'+sub+'</h3>'+(teacher?'<label class="nt-b">Upload note<input type="file" hidden data-sub="'+sub+'" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png"></label>':'')+'</div>';
+      h+=l.length?l.map(function(n){return '<div class="nt-row"><span>'+escH(n.name)+'<small>'+fmtD(n.date)+', '+Math.max(1,Math.round(n.size/1024))+' KB</small></span><button type="button" class="nt-b" data-nt="get" data-v="'+escH(n.id)+'">Download</button>'+(teacher?'<button type="button" class="nt-b del" data-nt="del" data-v="'+escH(n.id)+'">Delete</button>':'')+'</div>';}).join(''):'<div class="nt-empty">No notes yet</div>';
+      h+='</div>';
+    });
+    el.innerHTML=h;
+  }).catch(function(e){console.error(e);el.innerHTML='<div class="nt-sub">Notes could not be loaded. Check your connection and open Notes again.</div>';});
+}
+function ntUpload(file,sub){
+  if(_ntBusy){toast('Please wait for the current upload');return;}
+  if(file.size>NOTE_MAX){toast('File is larger than 5 MB');return;}
+  var cls=_ntCls,id='n'+Date.now()+Math.random().toString(36).slice(2,7),r=new FileReader();
+  _ntBusy=true;toast('Uploading...');
+  r.onload=async function(){
+    var data=r.result.split(',')[1]||'',parts=Math.ceil(data.length/NOTE_PART),i;
+    try{
+      for(i=0;i<parts;i++)await ntCol('notechunks').doc(id+'_'+i).set({noteId:id,cls:cls,i:i,data:data.substr(i*NOTE_PART,NOTE_PART)});
+      await ntCol('notes').doc(id).set({id:id,cls:cls,subject:sub,name:file.name,size:file.size,parts:parts,date:todayStr(),ts:Date.now()});
+      toast('Note uploaded');if(cls===_ntCls)loadTeacherNotes();
+    }catch(e){console.error(e);toast('Upload failed');for(i=0;i<parts;i++)ntCol('notechunks').doc(id+'_'+i).delete().catch(function(){});}
+    _ntBusy=false;
+  };
+  r.onerror=function(){_ntBusy=false;toast('Could not read the file');};
+  r.readAsDataURL(file);
+}
+async function ntGet(n){
+  try{
+    toast('Downloading...');
+    var snap=await ntCol('notechunks').where('cls','==',n.cls).where('noteId','==',n.id).get();
+    var p=snap.docs.map(function(d){return d.data();}).sort(function(a,b){return a.i-b.i;});
+    if(p.length!==n.parts)throw new Error('missing parts');
+    var bin=atob(p.map(function(x){return x.data;}).join('')),u=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:/\.pdf$/i.test(n.name)?'application/pdf':'application/octet-stream'}));
+    a.download=n.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},60000);
+  }catch(e){console.error(e);toast('Download failed');}
+}
+async function ntDel(n){
+  if(!confirm('Delete "'+n.name+'"?'))return;
+  try{
+    await ntCol('notes').doc(n.id).delete();
+    for(var i=0;i<n.parts;i++)await ntCol('notechunks').doc(n.id+'_'+i).delete();
+    toast('Note deleted');
+  }catch(e){console.error(e);toast('Delete failed');}
+  loadTeacherNotes();
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-nt]');if(!b)return;
+  var k=b.getAttribute('data-nt'),v=b.getAttribute('data-v');
+  if(k==='cls'){_ntCls=v;loadTeacherNotes();return;}
+  var n=_ntList.filter(function(x){return x.id===v;})[0];if(n)(k==='get'?ntGet:ntDel)(n);
+});
+document.addEventListener('change',function(e){var t=e.target,sub=t.getAttribute&&t.getAttribute('data-sub');if(sub&&t.files[0]){ntUpload(t.files[0],sub);t.value='';}});
 </script>
 </body>
 </html>
