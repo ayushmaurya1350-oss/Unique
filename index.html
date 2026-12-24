@@ -868,27 +868,27 @@ body.ut-offline .btnp{outline:0}
     </div>
     <!-- STUDENTS -->
     <div id="stu" class="pg">
-      <div class="tbar"><div><div class="ptit">Students</div><div class="psub" id="slbl"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="openImport()">&#8679; Import Students</button><button class="btn btnp" onclick="openM('em')">+ Enroll New</button></div></div>
-      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in"><input type="text" id="ss" placeholder="Search by name..." oninput="_stuLimit=100;_rStuD()"></div><div class="fg-in" style="max-width:130px"><select id="sc" onchange="rStu()"><option value="">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in" style="max-width:130px"><select id="sff" onchange="rStu()"><option value="">All Fee Status</option><option value="Paid">Paid</option><option value="Due">Due</option><option value="Overdue">Overdue</option></select></div></div></div>
+      <div class="tbar"><div><div class="ptit">Students</div><div class="psub" id="slbl"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btnd" onclick="delAllStu()">Delete All Students</button><button class="btn" onclick="openImport()">&#8679; Import Students</button><button class="btn btnp" onclick="openM('em')">+ Enroll New</button></div></div>
+      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in"><input type="text" id="ss" placeholder="Search by name..." oninput="_stuLimit=100;_rStuD()"></div><div class="fg-in" style="max-width:130px"><select id="sc" onchange="rStu()"><option value="">All Classes</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in" style="max-width:130px"><select id="sff" onchange="rStu()"><option value="">All Fee Status</option><option value="Paid">Paid</option><option value="Due">Due</option><option value="Overdue">Overdue</option></select></div></div></div>
       <div class="card"><div style="overflow-x:auto"><table id="stbl"></table></div></div>
     </div>
     <!-- ATTENDANCE -->
     <div id="att" class="pg">
       <div class="tbar"><div><div class="ptit">Attendance Tracker</div><div class="psub">Mark daily attendance per class &amp; subject</div></div><button class="btn btnp" onclick="doSaveAttBtn()">Save Record</button></div>
-      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in" style="max-width:165px"><div class="frl">Date</div><input type="date" id="ad" onchange="rAtt()"></div><div class="fg-in" style="max-width:125px"><div class="frl">Class</div><select id="ac" onchange="rAtt()"><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in" style="max-width:135px"><div class="frl">Subject</div><select id="asj" onchange="rAtt()"><option>English</option><option>Maths</option><option>Science</option><option>Hindi</option><option>History</option></select></div><div class="fg-in"><div class="frl">Search</div><input type="text" id="aq" placeholder="Search by name..." oninput="rAtt()"></div></div></div>
+      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in" style="max-width:165px"><div class="frl">Date</div><input type="date" id="ad" onchange="rAtt()"></div><div class="fg-in" style="max-width:125px"><div class="frl">Class</div><select id="ac" onchange="rAtt()"><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in" style="max-width:135px"><div class="frl">Subject</div><select id="asj" onchange="rAtt()"><option>English</option><option>Maths</option><option>Science</option><option>Hindi</option><option>History</option></select></div><div class="fg-in"><div class="frl">Search</div><input type="text" id="aq" placeholder="Search by name..." oninput="rAtt()"></div></div></div>
       <div id="asum" class="card" style="display:none;padding:12px 22px;margin-bottom:12px"><div style="display:flex;gap:24px;font-size:12px;font-weight:700"><span id="ap" style="color:#15803d"></span><span id="aa" style="color:#b91c1c"></span><span id="al" style="color:#b45309"></span></div></div>
       <div class="card"><table id="atbl"></table></div>
     </div>
     <!-- FEES -->
     <div id="fee" class="pg">
-      <div class="tbar"><div><div class="ptit">Fee Management</div><div class="psub">Class 8: Rs.1,250 &bull; Class 9: Rs.1,500 &bull; Class 10: Rs.1,750 per month</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btnp" onclick="openM('fm')">Record Payment</button><button class="btn" style="border-color:var(--or);color:var(--or)" onclick="openM('cfm')">Set Custom Fee</button></div></div>
+      <div class="tbar"><div><div class="ptit">Fee Management</div><div class="psub">Class 5: Rs.500 &bull; Class 6: Rs.750 &bull; Class 7: Rs.1,000 &bull; Class 8: Rs.1,250 &bull; Class 9: Rs.1,500 &bull; Class 10: Rs.1,750 per month</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btnp" onclick="openM('fm')">Record Payment</button><button class="btn" style="border-color:var(--or);color:var(--or)" onclick="openM('cfm')">Set Custom Fee</button></div></div>
       <div id="fmet" class="mg"></div>
-      <div class="card"><div class="chdr"><span class="ctit">Fee Records</span><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="fq" placeholder="Search by name..." style="width:150px;padding:6px 10px;font-size:11px;font-family:inherit;font-weight:700" oninput="_rFeesD()"><select id="fcl" style="width:110px;padding:6px 10px;font-size:11px;font-family:inherit;font-weight:700" onchange="_feeLimit=150;rFees()"><option value="">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select><select id="fmf" style="width:140px;padding:6px 10px;font-size:11px;font-family:inherit;font-weight:700" onchange="rFees()"><option value="">All Months</option><option>December 2026</option><option>November 2026</option><option>October 2026</option><option>September 2026</option><option>August 2026</option><option>July 2026</option><option>June 2026</option><option>May 2026</option><option>April 2026</option><option>March 2026</option><option>February 2026</option><option>January 2026</option><option>December 2025</option><option>November 2025</option><option>October 2025</option><option>September 2025</option><option>August 2025</option><option>July 2025</option><option>June 2025</option></select><select id="fsf" style="width:110px;padding:6px 10px;font-size:11px;font-family:inherit;font-weight:700" onchange="rFees()"><option value="">All Status</option><option value="Paid">Paid</option><option value="Due">Due</option><option value="Overdue">Overdue</option></select></div></div><div style="overflow-x:auto"><table id="ftbl"></table></div></div>
+      <div class="card"><div class="chdr"><span class="ctit">Fee Records</span><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="fq" placeholder="Search by name..." style="width:150px;padding:6px 10px;font-size:11px;font-family:inherit;font-weight:700" oninput="_rFeesD()"><select id="fcl" style="width:110px;padding:6px 10px;font-size:11px;font-family:inherit;font-weight:700" onchange="_feeLimit=150;rFees()"><option value="">All Classes</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select><select id="fmf" style="width:140px;padding:6px 10px;font-size:11px;font-family:inherit;font-weight:700" onchange="rFees()"><option value="">All Months</option><option>December 2026</option><option>November 2026</option><option>October 2026</option><option>September 2026</option><option>August 2026</option><option>July 2026</option><option>June 2026</option><option>May 2026</option><option>April 2026</option><option>March 2026</option><option>February 2026</option><option>January 2026</option><option>December 2025</option><option>November 2025</option><option>October 2025</option><option>September 2025</option><option>August 2025</option><option>July 2025</option><option>June 2025</option></select><select id="fsf" style="width:110px;padding:6px 10px;font-size:11px;font-family:inherit;font-weight:700" onchange="rFees()"><option value="">All Status</option><option value="Paid">Paid</option><option value="Due">Due</option><option value="Overdue">Overdue</option></select></div></div><div style="overflow-x:auto"><table id="ftbl"></table></div></div>
     </div>
     <!-- RESULTS -->
     <div id="res" class="pg">
       <div class="tbar"><div><div class="ptit">Results &amp; Marks</div><div class="psub">Student performance tracker</div></div><button class="btn btnp" onclick="openM('mm')">+ Add Marks</button></div>
-      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in"><div class="frl">Exam</div><select id="re" onchange="rRes()"><option>Unit Test 1 - July 2025</option><option>Mid-Term - September 2025</option><option>Unit Test 2 - November 2025</option><option>Final Exam - December 2025</option><option>Unit Test 1 - February 2026</option><option>Mid-Term - March 2026</option></select></div><div class="fg-in" style="max-width:130px"><div class="frl">Class</div><select id="rc" onchange="rRes()"><option value="">All</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in"><div class="frl">Search</div><input type="text" id="rq" placeholder="Search by name..." oninput="_rResD()"></div></div></div>
+      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in"><div class="frl">Exam</div><select id="re" onchange="rRes()"><option>Unit Test 1 - July 2025</option><option>Mid-Term - September 2025</option><option>Unit Test 2 - November 2025</option><option>Final Exam - December 2025</option><option>Unit Test 1 - February 2026</option><option>Mid-Term - March 2026</option></select></div><div class="fg-in" style="max-width:130px"><div class="frl">Class</div><select id="rc" onchange="rRes()"><option value="">All</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in"><div class="frl">Search</div><input type="text" id="rq" placeholder="Search by name..." oninput="_rResD()"></div></div></div>
       <div class="card"><div style="overflow-x:auto"><table id="rtbl"></table></div></div>
     </div>
     <!-- TIMETABLE -->
@@ -946,7 +946,7 @@ body.ut-offline .btnp{outline:0}
     <!-- REPORTS -->
     <div id="rpt" class="pg">
       <div class="tbar"><div><div class="ptit">Progress Reports</div><div class="psub">Detailed student performance overview</div></div></div>
-      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in"><input type="text" id="rpq" placeholder="Search by name..." oninput="rRptList(true)"></div><div class="fg-in" style="max-width:130px"><select id="rpc" onchange="rRptList(true)"><option value="">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in" style="min-width:220px"><select id="rps" onchange="rRpt()"></select></div></div></div>
+      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in"><input type="text" id="rpq" placeholder="Search by name..." oninput="rRptList(true)"></div><div class="fg-in" style="max-width:130px"><select id="rpc" onchange="rRptList(true)"><option value="">All Classes</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in" style="min-width:220px"><select id="rps" onchange="rRpt()"></select></div></div></div>
       <div id="rpa"></div>
     </div>
 
@@ -954,7 +954,7 @@ body.ut-offline .btnp{outline:0}
     <div id="rev" class="pg">
       <div class="tbar"><div><div class="ptit">Student Reviews</div><div class="psub">Anonymous feedback - only the class is shown, never the student's name</div></div></div>
       <div id="rev-sum" class="mg" style="grid-template-columns:repeat(3,1fr)"></div>
-      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in" style="max-width:160px"><div class="frl">Class</div><select id="rev-cls" onchange="rRev()"><option value="">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div></div></div>
+      <div class="card" style="margin-bottom:14px"><div class="fr" style="margin:0"><div class="fg-in" style="max-width:160px"><div class="frl">Class</div><select id="rev-cls" onchange="rRev()"><option value="">All Classes</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div></div></div>
       <div id="rev-list"></div>
     </div>
     <div id="tnotes" class="pg">
@@ -968,7 +968,7 @@ body.ut-offline .btnp{outline:0}
         <div class="fr"><div class="fg-in"><div class="frl">Title</div><input type="text" id="nt-title" placeholder="e.g. Unit test on Monday" maxlength="80"></div></div>
         <div class="fr"><div class="fg-in"><div class="frl">Message</div><textarea id="nt-msg" rows="4" placeholder="Write the notice here..." maxlength="600" style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-family:inherit;font-size:13px;resize:vertical"></textarea></div></div>
         <div class="fr">
-          <div class="fg-in" style="max-width:180px"><div class="frl">Show to</div><select id="nt-cls"><option value="All">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div>
+          <div class="fg-in" style="max-width:180px"><div class="frl">Show to</div><select id="nt-cls"><option value="All">All Classes</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div>
           <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer;align-self:flex-end;padding-bottom:10px"><input type="checkbox" id="nt-imp"> Mark as important</label>
         </div>
         <div class="cerr" id="nt-err" style="display:none;margin-bottom:12px"></div>
@@ -1113,7 +1113,7 @@ body.ut-offline .btnp{outline:0}
   <button class="xbtn" onclick="closeM('em')">&#10005;</button>
   <div class="mtit">Enroll New Student</div>
   <div class="fr"><div class="fg-in"><div class="frl">Full Name</div><input type="text" id="en" placeholder="Student full name"></div></div>
-  <div class="fr"><div class="fg-in"><div class="frl">Class</div><select id="ecl"><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in"><div class="frl">Phone</div><input type="tel" id="eph" placeholder="10-digit number" maxlength="10"></div></div>
+  <div class="fr"><div class="fg-in"><div class="frl">Class</div><select id="ecl"><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><div class="fg-in"><div class="frl">Phone</div><input type="tel" id="eph" placeholder="10-digit number" maxlength="10"></div></div>
   <div class="fr"><div class="fg-in"><div class="frl">Parent Email</div><input type="email" id="eml" placeholder="parent@example.com"></div></div>
   <div class="frl" style="margin-bottom:8px">Subjects Enrolled <span style="color:#94a3b8;font-weight:400;font-size:10px">(all 6 recommended)</span></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px" id="esc">
@@ -1143,7 +1143,7 @@ body.ut-offline .btnp{outline:0}
 <div id="fm" class="ov"><div class="modal">
   <button class="xbtn" onclick="closeM('fm')">&#10005;</button>
   <div class="mtit">Record Fee Payment</div>
-  <div class="fr"><div class="fg-in"><div class="frl">Student</div><div style="display:flex;gap:8px;margin-bottom:6px"><input type="text" id="fstu-q" placeholder="Search name..." oninput="popFeeM(true)"><select id="fstu-c" style="max-width:118px" onchange="popFeeM(true)"><option value="">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><select id="fstu" onchange="updFee()"></select></div></div>
+  <div class="fr"><div class="fg-in"><div class="frl">Student</div><div style="display:flex;gap:8px;margin-bottom:6px"><input type="text" id="fstu-q" placeholder="Search name..." oninput="popFeeM(true)"><select id="fstu-c" style="max-width:118px" onchange="popFeeM(true)"><option value="">All Classes</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><select id="fstu" onchange="updFee()"></select></div></div>
   <div class="fr"><div class="fg-in"><div class="frl">Month</div><select id="fmo" onchange="updFee()"><option>December 2026</option><option>November 2026</option><option>October 2026</option><option>September 2026</option><option>August 2026</option><option>July 2026</option><option>June 2026</option><option>May 2026</option><option>April 2026</option><option>March 2026</option><option>February 2026</option><option>January 2026</option><option>December 2025</option><option>November 2025</option><option>October 2025</option><option>September 2025</option><option>August 2025</option><option>July 2025</option><option>June 2025</option></select></div><div class="fg-in"><div class="frl">Mode</div><select id="fmd"><option>Cash</option><option>UPI</option><option>NEFT</option><option>Cheque</option></select></div></div>
   <div id="fdtl" style="margin-bottom:12px;border:1.5px solid #f1f5f9;border-radius:var(--r12);padding:12px 14px;background:#f8fafc"></div>
   <div id="ftot" style="font-size:15px;font-weight:800;color:var(--nv);margin-bottom:16px;text-align:right"></div>
@@ -1160,7 +1160,7 @@ body.ut-offline .btnp{outline:0}
 <div id="mm" class="ov"><div class="modal">
   <button class="xbtn" onclick="closeM('mm')">&#10005;</button>
   <div class="mtit">Add / Update Marks</div>
-  <div class="fr"><div class="fg-in"><div class="frl">Student</div><div style="display:flex;gap:8px;margin-bottom:6px"><input type="text" id="mstu-q" placeholder="Search name..." oninput="popMarksM(true)"><select id="mstu-c" style="max-width:118px" onchange="popMarksM(true)"><option value="">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><select id="mstu" onchange="mkIn()"></select></div></div>
+  <div class="fr"><div class="fg-in"><div class="frl">Student</div><div style="display:flex;gap:8px;margin-bottom:6px"><input type="text" id="mstu-q" placeholder="Search name..." oninput="popMarksM(true)"><select id="mstu-c" style="max-width:118px" onchange="popMarksM(true)"><option value="">All Classes</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><select id="mstu" onchange="mkIn()"></select></div></div>
   <div class="fr"><div class="fg-in"><div class="frl">Exam</div><select id="mex" onchange="mkIn()"><option>Unit Test 1 - July 2025</option><option>Mid-Term - September 2025</option><option>Unit Test 2 - November 2025</option><option>Final Exam - December 2025</option><option>Unit Test 1 - February 2026</option><option>Mid-Term - March 2026</option></select></div></div>
   <div id="min" style="margin-bottom:14px"></div>
   <button class="btn btnp" style="width:100%;padding:12px" onclick="doMarks()">Save Marks</button>
@@ -1184,7 +1184,7 @@ body.ut-offline .btnp{outline:0}
     <div class="fg-in">
       <div class="frl">Class</div>
       <select id="tt-cls">
-        <option>Class 8</option><option>Class 9</option><option>Class 10</option>
+        <option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option>
       </select>
     </div>
   </div>
@@ -1239,7 +1239,7 @@ body.ut-offline .btnp{outline:0}
   <div style="font-size:12px;color:#64748b;background:#fff7ed;border:1px solid #fed7aa;border-radius:var(--r8);padding:10px 14px;margin-bottom:18px;line-height:1.7;border-left:3px solid var(--or)">
     Use this to override the standard fee for a specific student &amp; month — e.g. discount, scholarship, late payment penalty.
   </div>
-  <div class="fr"><div class="fg-in"><div class="frl">Student</div><div style="display:flex;gap:8px;margin-bottom:6px"><input type="text" id="cf-stu-q" placeholder="Search name..." oninput="populateCustomFeeModal(true)"><select id="cf-stu-c" style="max-width:118px" onchange="populateCustomFeeModal(true)"><option value="">All Classes</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><select id="cf-stu" onchange="updCustomFee()"></select></div></div>
+  <div class="fr"><div class="fg-in"><div class="frl">Student</div><div style="display:flex;gap:8px;margin-bottom:6px"><input type="text" id="cf-stu-q" placeholder="Search name..." oninput="populateCustomFeeModal(true)"><select id="cf-stu-c" style="max-width:118px" onchange="populateCustomFeeModal(true)"><option value="">All Classes</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><select id="cf-stu" onchange="updCustomFee()"></select></div></div>
   <div class="fr"><div class="fg-in"><div class="frl">Month</div><select id="cf-month"><option>December 2026</option><option>November 2026</option><option>October 2026</option><option>September 2026</option><option>August 2026</option><option>July 2026</option><option>June 2026</option><option>May 2026</option><option>April 2026</option><option>March 2026</option><option>February 2026</option><option>January 2026</option><option>December 2025</option><option>November 2025</option><option>October 2025</option><option>September 2025</option><option>August 2025</option><option>July 2025</option><option>June 2025</option></select></div></div>
   <div class="fr">
     <div class="fg-in">
@@ -1267,8 +1267,8 @@ body.ut-offline .btnp{outline:0}
 </script>
 <script>
 var SUBJS=['English','Maths','Science','Hindi','History','Marathi'];
-var CLASS_FEE={'Class 8':1250,'Class 9':1500,'Class 10':1750};
-var CLASS_FEE_ANNUAL={'Class 8':15000,'Class 9':18000,'Class 10':21000};
+var CLASS_FEE={'Class 5':500,'Class 6':750,'Class 7':1000,'Class 8':1250,'Class 9':1500,'Class 10':1750};
+var CLASS_FEE_ANNUAL={'Class 5':6000,'Class 6':9000,'Class 7':12000,'Class 8':15000,'Class 9':18000,'Class 10':21000};
 function getFee(cls){return CLASS_FEE[cls]||1250;}
 var teachers=[]; // teacher profiles (no passwords) loaded from Firestore ut_users
 var AVC=[['#dbeafe','#1e40af'],['#dcfce7','#166534'],['#ede9fe','#5b21b6'],['#fee2e2','#991b1b'],['#fce7f3','#9d174d'],['#fef3c7','#92400e'],['#f0fdf4','#14532d'],['#fdf4ff','#6b21a8']];
@@ -1488,7 +1488,7 @@ function rDash(){
   var _sm=stuMap();var rem=fees.filter(function(f){return f.status!=='Paid';}).slice(0,6);
   document.getElementById('dfr').innerHTML=thead(['Student','Month','Amount','Status'])+
     '<tbody>'+rem.map(function(f){var s=_sm[f.stuId];return s?'<tr><td>'+ncell(s)+'</td><td style="font-size:11px;color:#64748b">'+f.month+'</td><td style="font-weight:700">Rs.'+f.amount+'</td><td>'+bdg(f.status)+'</td></tr>':'';}).join('')+'</tbody>';
-  var cls=['Class 8','Class 9','Class 10'];var wD=[];var _d=new Date();_d.setDate(_d.getDate()-1);
+  var cls=['Class 5','Class 6','Class 7','Class 8','Class 9','Class 10'];var wD=[];var _d=new Date();_d.setDate(_d.getDate()-1);
   while(wD.length<3){if(_d.getDay()!==0&&_d.getDay()!==6){var _s=_d.getFullYear()+'-'+('0'+(_d.getMonth()+1)).slice(-2)+'-'+('0'+_d.getDate()).slice(-2);wD.unshift(_s);}_d.setDate(_d.getDate()-1);}
   var wLbl=wD.map(function(x){return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(x+'T00:00:00').getDay()];});wD.push(tod);
   var _cd={},_ct={},_cp={},_dset={};wD.forEach(function(d){_dset[d]=1;});
@@ -1618,7 +1618,7 @@ function impStep1(){
   '<button class="btn btnsm" onclick="impTemplate()" style="margin-bottom:14px">&#8681; Download template (CSV)</button>'+
   '<div class="fr"><div class="fg-in"><div class="frl">Upload file (.csv, .xlsx, .xls)</div><input type="file" id="imp-file" accept=".csv,.txt,.xlsx,.xls" onchange="impFile(this)"></div></div>'+
   '<div class="fr"><div class="fg-in"><div class="frl">Or paste rows here</div><textarea id="imp-text" rows="6" placeholder="Name\tClass\tPhone\tParent Email&#10;Riya Sharma\t8\t9876543210\triya@example.com" style="width:100%;padding:10px 12px;border:1.5px solid #DDE1F0;border-radius:8px;font-family:monospace;font-size:12px;resize:vertical"></textarea></div></div>'+
-  '<div class="fr"><div class="fg-in" style="max-width:200px"><div class="frl">Class if a row has none</div><select id="imp-defcls"><option value="">- None (skip those rows) -</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div></div>'+
+  '<div class="fr"><div class="fg-in" style="max-width:200px"><div class="frl">Class if a row has none</div><select id="imp-defcls"><option value="">- None (skip those rows) -</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div></div>'+
   '<div class="cerr" id="imp-err" style="display:none;margin-bottom:12px"></div>'+
   '<button class="btn btnp" style="width:100%;padding:12px" onclick="impCheck()">Check data</button>';
 }
@@ -1667,8 +1667,9 @@ function impParse(t){
 }
 function impClass(v,def){
   v=String(v||'').trim();if(!v)return def||'';
-  var m=v.match(/(10|8|9)/);if(m)return 'Class '+m[1];
+  var m=v.match(/(10|[5-9])/);if(m)return 'Class '+m[1];
   var l=v.toLowerCase().replace(/[^a-z]/g,'');
+  if(l==='v'||l==='fifth')return 'Class 5';if(l==='vi'||l==='sixth')return 'Class 6';if(l==='vii'||l==='seventh')return 'Class 7';
   if(l==='viii'||l==='eighth')return 'Class 8';if(l==='ix'||l==='ninth')return 'Class 9';if(l==='x'||l==='tenth')return 'Class 10';
   return '';
 }
@@ -3122,6 +3123,35 @@ function delStu(id){
     rStu();rDash();toast('Moved to Recycle Bin - restore within '+TRASH_DAYS+' days');
   }).catch(function(e){console.error(e);alert('Delete failed, nothing was removed: '+(e.code||e.message));});
 }
+var _delAllBusy=false;
+async function delAllStu(){
+  if(_delAllBusy)return;
+  if(!students.length){toast('There are no students to delete');return;}
+  var list=students.slice(),n=list.length;
+  if(prompt('Delete ALL '+n+' students, with their fees, results and attendance?\n\nA backup is saved first, and each student goes to the Recycle Bin for '+TRASH_DAYS+' days.\n\nType DELETE ALL to confirm:')!=='DELETE ALL'){toast('Nothing was deleted');return;}
+  _delAllBusy=true;
+  try{
+    toast('Saving a backup...');await saveBackupToCloud('before delete all');
+    var ops=[];
+    for(var i=0;i<n;i++){
+      var s=list[i],id=s.id,att={};toast('Deleting '+(i+1)+' of '+n+'...');
+      var sf=fees.filter(function(f){return f.stuId===id;}),sm=marks.filter(function(m){return m.stuId===id;});
+      attOf(id).forEach(function(a){var k=attKey(a.stuId,a.subject);(att[k]=att[k]||[]).push(a);});
+      await db.collection(DB+'_trash').doc(String(id)).set({id:id,student:s,fees:sf,marks:sm,att:JSON.stringify(att),deletedAt:Date.now(),deletedBy:_who(),expiresAt:Date.now()+TRASH_DAYS*864e5});
+      [['students',[id]],['fees',sf.map(function(f){return f.id;})],['marks',sm.map(function(m){return m.id;})],['att',Object.keys(att)]].forEach(function(g){
+        g[1].forEach(function(key){ops.push(function(b){b.delete(db.collection(DB+'_'+g[0]).doc(String(key)));});});
+      });
+    }
+    await chunkCommit(ops);
+    var gone={};list.forEach(function(s){gone[s.id]=1;setStudentLoginState(s.id,true,'deleted');});
+    students=students.filter(function(x){return !gone[x.id];});
+    fees=fees.filter(function(f){return !gone[f.stuId];});marks=marks.filter(function(m){return !gone[m.stuId];});
+    attendance=attendance.filter(function(a){return !gone[a.stuId];});
+    logAudit('student.deleteAll','Moved '+n+' students to Recycle Bin');
+    rStu();rDash();toast(n+' students moved to Recycle Bin');
+  }catch(e){console.error(e);alert('Delete all did not finish: '+(e.code||e.message)+'\nReload the page and check the Students list and Recycle Bin.');}
+  _delAllBusy=false;
+}
 function loadTrash(){
   return db.collection(DB+'_trash').get().then(function(q){_trash=q.docs.map(function(d){return d.data();}).sort(function(a,b){return b.deletedAt-a.deletedAt;});var c=document.getElementById('bin-cnt');if(c)c.textContent=_trash.length||'';});
 }
@@ -3700,8 +3730,8 @@ function openNotice(id,from){
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.ntc-card');if(c)openNotice(c.getAttribute('data-nid'),c);});
 </script>
 <style>
-.nt-tabs{display:flex;gap:8px;margin-bottom:14px}
-.nt-tabs button{flex:1;padding:12px;border-radius:12px;border:1.5px solid #c7cbe0;background:#fff;color:#1E1B4B;font:800 14px inherit;cursor:pointer}
+.nt-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.nt-tabs button{flex:1 0 30%;padding:12px;border-radius:12px;border:1.5px solid #c7cbe0;background:#fff;color:#1E1B4B;font:800 14px inherit;cursor:pointer}
 .nt-tabs button[aria-pressed=true]{background:#4F46E5;border-color:#4F46E5;color:#fff}
 .nt-sub{background:#fff;color:#1E1B4B;border:1px solid #E6E8F2;border-radius:14px;padding:14px 16px;margin-bottom:12px}
 .nt-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -3714,7 +3744,7 @@ document.addEventListener('click',function(e){var c=e.target.closest&&e.target.c
 .nt-empty{font-size:12px;color:#64748b;margin-top:8px}
 </style>
 <script>
-var NOTE_MAX=5*1024*1024,NOTE_PART=700000,_ntCls='Class 8',_ntList=[],_ntBusy=false;
+var NOTE_MAX=5*1024*1024,NOTE_PART=700000,_ntCls='Class 5',_ntList=[],_ntBusy=false;
 function ntCol(n){return db.collection(DB+'_'+n);}
 function loadTeacherNotes(){ntLoad(_ntCls,document.getElementById('tn-body'),true);}
 function loadStudentNotes(){if(currentStu)ntLoad(currentStu.cls,document.getElementById('s-notes'),false);}
